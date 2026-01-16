@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Family Shopping - Toko Online</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff}
+        header{background:#000;color:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between}
+        header .logo{display:flex;align-items:center;gap:10px}
+        header img{height:50px}
+        nav{background:#ff6a00}
+        nav ul{margin:0;padding:0;list-style:none;display:flex}
+        nav ul li{padding:10px 20px;color:#fff;font-weight:bold;cursor:pointer}
+        .container{padding:20px}
+        .title-box{background:#ff6a00;color:#fff;padding:10px 15px;font-weight:bold;width:fit-content;margin-bottom:15px}
+        .section-title{background:#ff6a00;color:#fff;padding:10px;text-align:center;font-weight:bold;margin:30px 0 20px}
+        .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+        .card{border:1px solid #999;padding:15px;text-align:center}
+        .card img{max-width:100%;height:200px;object-fit:contain}
+        .card h4{margin:10px 0 5px}
+        .card p{margin:0;font-size:13px;color:#555}
+        .btn{margin-top:10px;display:inline-block;background:#0a9c45;color:#fff;padding:6px 20px;text-decoration:none;border-radius:3px;font-size:14px}
+        .map{margin:40px 0}
+        footer{text-align:center;padding:15px;border-top:1px solid #ccc;font-size:14px}
+        @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+        @media(max-width:600px){.grid{grid-template-columns:1fr}}
+    </style>
+<script>
+let cart = [];
+function addToCart(name, price){
+  let item = cart.find(i=>i.name===name);
+  if(item){ item.qty++; }
+  else{ cart.push({name, price, qty:1}); }
+  renderCart();
+}
+function changeQty(index, delta){
+  cart[index].qty += delta;
+  if(cart[index].qty<=0){ cart.splice(index,1); }
+  renderCart();
+}
+function removeItem(index){
+  cart.splice(index,1);
+  renderCart();
+}
+function renderCart(){
+  let list = document.getElementById('cart-list');
+  let total = 0;
+  list.innerHTML='';
+  cart.forEach((item,i)=>{
+    let sub = item.price * item.qty;
+    total += sub;
+    list.innerHTML += `<li>
+      ${item.name}<br>
+      Rp ${item.price.toLocaleString()} x ${item.qty} = <strong>Rp ${sub.toLocaleString()}</strong><br>
+      <button onclick="changeQty(${i},1)">+</button>
+      <button onclick="changeQty(${i},-1)">-</button>
+      <button onclick="removeItem(${i})">Hapus</button>
+    </li><hr>`;
+  });
+  document.getElementById('cart-total').innerText = 'Rp ' + total.toLocaleString();
+}
+function checkoutWA(){
+  let msg='Pesanan saya:%0A';
+  let total=0;
+  cart.forEach(i=>{let sub=i.price*i.qty; total+=sub; msg+=`- ${i.name} (${i.qty}x) Rp ${sub}%0A`;});
+  msg+=`Total: Rp ${total}`;
+  window.open('https://wa.me/6283102584686?text='+msg,'_blank');
+}
+</script>
+</head>
+<body>
+<header>
+    <div class="logo">
+        <img src="Ag.png" alt="Family Shopping">
+        <div>
+            <strong>Family Shopping</strong><br>
+            <small>Jasa Cetak Spanduk & Banner | Makanan & Minuman<br>HP: 083102584686</small>
+        </div>
+    </div>
+    <div>Layanan Kami<br><small>Cetak Spanduk & Banner<br>Makanan dan Minuman<br>Pemesanan Online</small></div>
+</header>
+<nav>
+    <ul>
+        <li>Layanan</li>
+        <li>Produk</li>
+        <li>Maps</li>
+        <li>Testimoni</li>
+        <li><a href="#admin" style="color:#fff;text-decoration:none">Admin</a></li>
+        <li>Pesan</li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div class="title-box">Katalog Produk (Marketplace)</div>
+
+    <div class="section-title">Jasa dan Properti</div>
+    <div class="grid">
+        <div class="card">
+    <img src="BANNER CAMPUR 4.png" alt="BANNER CAMPUR 4.png">
+    <h4>Jasa Cetak Spanduk dan Baner</h4>
+    <p>Harga Rp 19.000 / meter</p>
+    <a href="javascript:addToCart(Jasa Cetak Spanduk dan Baner',19000)" class="btn">Tambah Keranjang</a>
+</div>
+        <div class="card">
+    <img src="SETING.png" alt="SETING.png">
+    <h4>Melayani jasa seting gambar</h4>
+    <p>Harga Mulai Rp.5000 sampai Rp 25.000</p>
+    <a href="javascript:addToCart('Harga Mulai Rp.5000 sampai Rp 25.000',25000)" class="btn">Tambah Keranjang</a>
+</div>
+        <div class="card">
+    <img src="no prodak" alt="no prodak">
+    <h4>no prodak</h4>
+    <p>Harga Rp 0.000</p>
+    <a href="javascript:addToCart('no prodak',0000)" class="btn">Tambah Keranjang</a>
+</div>
+    </div>
+
+    <div class="section-title">Sembako, Makanan dan Minuman</div>
+    <div class="grid">
+        <div class="card">
+    <img src="beras 5 kg.png" alt="beras 5 kg.png">
+    <h4>Beras Lokal Kemasan 5 kg</h4>
+    <p>Harga Rp 70.000</p>
+    <a href="javascript:addToCart('Beras Lokal Kemasan 5 kg',70000)" class="btn">Tambah Keranjang</a>
+</div>
+        <div class="card">
+    <img src="Beras 2,5.png" alt="Beras 2,5.png">
+    <h4>Beras Lokal Kemasan 2,5 kg</h4>
+    <p>Harga Rp 35.000</p>
+    <a href="javascript:addToCart('Beras Lokal Kemasan 2,5 kg',35000)" class="btn">Tambah Keranjang</a>
+</div>
+        <div class="card">
+    <img src="Susu.png" alt="Susu.png">
+    <h4>Susu Cimory Fullcrem 125ml (Isi per crtn 36 pcs)</h4>
+    <p>Harga Rp 117.000 per carton</p>
+    <a href="javascript:addToCart('Susu Cimory Fullcrem 125ml',25000)" class="btn">Tambah Keranjang</a>
+</div>
+    </div>
+
+    <div class="section-title">Mesin dan Elektronik</div>
+    <div class="grid">
+        <div class="card">
+    <img src="produk1.jpg" alt="Produk">
+    <h4>Nama Produk 1</h4>
+    <p>Harga Rp 25.000</p>
+    <a href="javascript:addToCart('Nama Produk 1',25000)" class="btn">Tambah Keranjang</a>
+</div>
+        <div class="card">
+    <img src="produk1.jpg" alt="Produk">
+    <h4>Nama Produk 1</h4>
+    <p>Harga Rp 25.000</p>
+    <a href="javascript:addToCart('Nama Produk 1',25000)" class="btn">Tambah Keranjang</a>
+</div>
+        <div class="card">
+    <img src="produk1.jpg" alt="Produk">
+    <h4>Nama Produk 1</h4>
+    <p>Harga Rp 25.000</p>
+    <a href="javascript:addToCart('Nama Produk 1',25000)" class="btn">Tambah Keranjang</a>
+</div>
+    </div>
+
+    <div class="map">
+        <h2>Lokasi Kami</h2>
+        <p>Google Map</p>
+        <iframe src="https://www.google.com/maps?q=Desa%20Cicangkanghilir%20Cipongkor%20Bandung%20Barat&output=embed" width="100%" height="300" style="border:0" allowfullscreen loading="lazy"></iframe>
+    </div>
+</div>
+
+<div style="position:fixed;right:20px;bottom:20px;background:#fff;border:1px solid #ccc;padding:15px;width:250px">
+<strong>Keranjang Belanja</strong>
+<ul id="cart-list" style="padding-left:18px"></ul>
+<hr>
+Total: <strong id="cart-total">Rp 0</strong><br><br>
+<button onclick="checkoutWA()" style="width:100%;background:#0a9c45;color:#fff;border:none;padding:8px">Checkout WA</button>
+</div>
+<footer>
+    © 2026 Family Shopping | Desa Cicangkanghilir, Cipongkor, Bandung Barat
+</footer>
+</body>
+</html>
